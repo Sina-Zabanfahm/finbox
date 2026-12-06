@@ -12,7 +12,7 @@
 #include <system_error>
 #include <utility>
 
-namespace app_config{
+namespace finbox::config{
     namespace {
         std::unique_ptr<AppConfig> config;
     }

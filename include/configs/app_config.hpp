@@ -1,7 +1,7 @@
 #pragma once
 
 #include<string>
-namespace app_config{
+namespace finbox::config{
     class AppConfig{
         public:
             static void initialize(const std::string& json_path);
