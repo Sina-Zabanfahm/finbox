@@ -12,3 +12,15 @@ target_compile_features(finance PUBLIC cxx_std_20)
 
 find_package(nlohmann_json CONFIG REQUIRED)
 target_link_libraries(finance PRIVATE nlohmann_json::nlohmann_json)
+
+
+enable_testing()
+find_package(GTest CONFIG REQUIRED)
+
+add_executable(config_tests tests/config_test.cpp)
+target_link_libraries(config_tests PRIVATE finance GTest::gtest_main)
+
+include(GoogleTest)
+gtest_discover_tests(config_tests
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+)

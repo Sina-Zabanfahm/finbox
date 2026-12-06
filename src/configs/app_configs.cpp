@@ -3,12 +3,14 @@
 #include <nlohmann/json.hpp>
 
 #include <chrono>
+#include <format>
 #include <fstream>
 #include <filesystem>
 #include <memory>
 #include <string>
-#include <sstream>
 #include <stdexcept>
+#include <system_error>
+#include <utility>
 
 namespace app_config{
     namespace {
@@ -34,37 +36,54 @@ namespace app_config{
 
         const auto json = nlohmann::json::parse(file);
         
-        config.reset( new AppConfig(
+        auto candidate = std::unique_ptr<AppConfig>(new AppConfig(
             json.at("date").get<std::string>(),
             json.at("asset_path").get<std::string>(),
             json.at("scenario_folder").get<std::string>())
         );
-    }
-
-    bool AppConfig::verify_entries() const {
-        if(!config){
-            throw std::logic_error("config is not initialized yet.");
-        }
+        candidate->verify_entries();
+        config = std::move(candidate);
         
-        return true;
     }
 
-    bool AppConfig::verify_folder_exist(const std::string& folder_path) const{
-        std::error_code error;
-        return std::filesystem::is_directory(folder_path, error);
+    void AppConfig::verify_entries() const {
+        verify_folder_exist(scenario_folder_);
+        verify_file_exist(asset_path_);
+        verify_date(date_);
     }
 
-    bool AppConfig::verify_file_exist(const std::string& file_path) const{
+    void AppConfig::verify_folder_exist(const std::string& folder_path) const{
         std::error_code error;
-        return std::filesystem:: is_regular_file(file_path, error);
+        const bool valid = std::filesystem::is_directory(folder_path, error);
+        if(error || !valid){
+            throw std::runtime_error(
+                std::format("Invalid folder '{}': {}", folder_path,
+                            error ? error.message() : "Not a directory")
+            );
+        }
     }
-    bool AppConfig::verify_date(const std::string& s) const {
+
+    void AppConfig::verify_file_exist(const std::string& file_path) const{
+        std::error_code error;
+        const bool valid = std::filesystem::is_regular_file(file_path, error);
+        if(error || !valid){
+            throw std::runtime_error(std::format(
+                "Invalid file '{}': {}", file_path,
+                error ? error.message() : "Not a regular file"));
+        }
+    }
+    void AppConfig::verify_date(const std::string& s) const {
+        const auto invalid = [&]() {
+            throw std::runtime_error(std::format(
+                "Invalid date '{}': expected a valid YYYY-MM-DD date", s));
+        };
+
         if (s.size() != 10 || s[4] != '-' || s[7] != '-')
-        return false;
+            invalid();
 
         for (std::size_t i = 0; i < s.size(); ++i) {
             if (i != 4 && i != 7 && (s[i] < '0' || s[i] > '9'))
-                return false;
+                invalid();
         }
 
         const std::chrono::year_month_day date{
@@ -73,7 +92,8 @@ namespace app_config{
                 std::chrono::day{static_cast<unsigned>(std::stoi(s.substr(8, 2)))}
         };
 
-        return date.ok();
+        if (!date.ok())
+            invalid();
     }
 
     const AppConfig& AppConfig::instance(){

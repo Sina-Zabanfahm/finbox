@@ -6,10 +6,10 @@ namespace app_config{
         public:
             static void initialize(const std::string& json_path);
             static const AppConfig& instance();
-            bool verify_entries() const;
-            bool verify_date(const std::string& date_str) const;
-            bool verify_folder_exist(const std::string& folder_path) const;
-            bool verify_file_exist(const std::string& file_path) const;
+            void verify_entries() const;
+            void verify_date(const std::string& date_str) const;
+            void verify_folder_exist(const std::string& folder_path) const;
+            void verify_file_exist(const std::string& file_path) const;
             //Variables.
             const std::string date_;
             const std::string asset_path_;
