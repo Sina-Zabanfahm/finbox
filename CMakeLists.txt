@@ -4,7 +4,10 @@ project(Finance LANGUAGES CXX)
 
 add_library(finance
     src/configs/app_configs.cpp
+    src/time/day_counter.cpp
 )
+
+target_compile_options(finance PRIVATE -Werror=unused-result)
 
 target_include_directories(finance PUBLIC include)
 target_compile_features(finance PUBLIC cxx_std_20)
