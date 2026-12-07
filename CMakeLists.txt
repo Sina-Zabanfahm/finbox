@@ -20,7 +20,10 @@ target_link_libraries(finance PRIVATE nlohmann_json::nlohmann_json)
 enable_testing()
 find_package(GTest CONFIG REQUIRED)
 
-add_executable(config_tests tests/config_test.cpp)
+add_executable(config_tests
+    tests/config_test.cpp
+    tests/time_test.cpp
+)
 target_link_libraries(config_tests PRIVATE finance GTest::gtest_main)
 
 include(GoogleTest)
