@@ -1,9 +1,9 @@
 #include "time/day_counter.hpp"
+#include "errors/errors.hpp"
 
 #include <algorithm>
 #include <chrono>
 #include <format>
-#include <stdexcept>
 
 namespace finbox::time {
 
@@ -25,19 +25,17 @@ DayCounter::DayCounter(DayCountConvention convention) {
             break;
 
         default:
-            throw std::invalid_argument("Unsupported day-count convention");
+            require_condition(false, "Unsupported day-count convention");
     }
 }
 
 void DayCounter::verify_date(Date date) {
-    if (!date.ok()) {
-        throw std::invalid_argument(std::format(
+    require_condition(date.ok(), std::format(
             "Invalid date '{}-{:02}-{:02}'",
             static_cast<int>(date.year()),
             static_cast<unsigned>(date.month()),
             static_cast<unsigned>(date.day())
         ));
-    }
 }
 
 Days DayCounter::day_count(Date start, Date end) const {
@@ -89,4 +87,4 @@ double DayCounter::thirty_e_360_year_fraction(Date start, Date end) {
     return static_cast<double>(thirty_e_360_day_count(start, end)) / 360.0;
 }
 
-} 
+} // namespace finbox::time

@@ -1,4 +1,5 @@
 #include "configs/app_config.hpp"
+#include "errors/errors.hpp"
 
 #include <nlohmann/json.hpp>
 
@@ -8,7 +9,6 @@
 #include <filesystem>
 #include <memory>
 #include <string>
-#include <stdexcept>
 #include <system_error>
 #include <utility>
 
@@ -24,15 +24,12 @@ namespace finbox::config{
                           scenario_folder_{scenario_folder_}{}
                      
     void AppConfig::initialize(const std::string& json_path){
-        if(config){
-            throw std::logic_error("AppConfig is already initialized. Should not be initialized more than once");
-        }
+        require_condition(!config,
+            "AppConfig is already initialized. Should not be initialized more than once");
 
         std::ifstream file(json_path);
 
-        if(!file){
-            throw std::runtime_error("Cannot open Config: " + json_path);
-        }
+        require_condition(static_cast<bool>(file), "Cannot open Config: " + json_path);
 
         const auto json = nlohmann::json::parse(file);
         
@@ -55,35 +52,27 @@ namespace finbox::config{
     void AppConfig::verify_folder_exist(const std::string& folder_path) const{
         std::error_code error;
         const bool valid = std::filesystem::is_directory(folder_path, error);
-        if(error || !valid){
-            throw std::runtime_error(
-                std::format("Invalid folder '{}': {}", folder_path,
-                            error ? error.message() : "Not a directory")
-            );
-        }
+        require_condition(!error && valid,
+            std::format("Invalid folder '{}': {}", folder_path,
+                        error ? error.message() : "Not a directory"));
     }
 
     void AppConfig::verify_file_exist(const std::string& file_path) const{
         std::error_code error;
         const bool valid = std::filesystem::is_regular_file(file_path, error);
-        if(error || !valid){
-            throw std::runtime_error(std::format(
-                "Invalid file '{}': {}", file_path,
-                error ? error.message() : "Not a regular file"));
-        }
+        require_condition(!error && valid,
+            std::format("Invalid file '{}': {}", file_path,
+                        error ? error.message() : "Not a regular file"));
     }
     void AppConfig::verify_date(const std::string& s) const {
-        const auto invalid = [&]() {
-            throw std::runtime_error(std::format(
-                "Invalid date '{}': expected a valid YYYY-MM-DD date", s));
-        };
+        const auto message = std::format(
+            "Invalid date '{}': expected a valid YYYY-MM-DD date", s);
 
-        if (s.size() != 10 || s[4] != '-' || s[7] != '-')
-            invalid();
+        require_condition(s.size() == 10 && s[4] == '-' && s[7] == '-', message);
 
         for (std::size_t i = 0; i < s.size(); ++i) {
-            if (i != 4 && i != 7 && (s[i] < '0' || s[i] > '9'))
-                invalid();
+            require_condition(i == 4 || i == 7 || (s[i] >= '0' && s[i] <= '9'),
+                              message);
         }
 
         const std::chrono::year_month_day date{
@@ -92,14 +81,11 @@ namespace finbox::config{
                 std::chrono::day{static_cast<unsigned>(std::stoi(s.substr(8, 2)))}
         };
 
-        if (!date.ok())
-            invalid();
+        require_condition(date.ok(), message);
     }
 
     const AppConfig& AppConfig::instance(){
-        if(!config){
-            throw std::logic_error("AppConfig is not initialized");
-        }
+        require_condition(static_cast<bool>(config), "AppConfig is not initialized");
         return *config;
     }
 }
