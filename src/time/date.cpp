@@ -140,10 +140,7 @@ namespace finbox::time{
             return Date(result);
         }
         else{
-            return Date::end_of_month(
-                static_cast<int>(result.year()),
-                static_cast<unsigned>(result.month())
-            );
+            return Date(result).end_of_month();
         }
     }
 
@@ -154,10 +151,7 @@ namespace finbox::time{
             return Date(result);
         }
         else{
-            return Date::end_of_month(
-                static_cast<int>(result.year()),
-                static_cast<unsigned>(result.month())
-            );
+            return Date(result).end_of_month();
         }
     }
     Date Date::end_of_month(int year, int month){

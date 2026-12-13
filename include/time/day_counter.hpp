@@ -3,7 +3,10 @@
 #include "time/date.hpp"
 
 namespace finbox::time {
-
+/*
+* To add Business/252 DayCount convention (Brazil's Domestic interest-rate market is an example which uses this convention)
+* Requires caching/ lazy calculation. Not very good performance wise.
+*/
 enum class DayCountConvention {
     Actual360,
     Actual365Fixed,
