@@ -74,8 +74,8 @@ namespace finbox::time{
         auto curr_date = *this;
 
         do{
-            curr_date.add_days(1);
-        }while(!curr_date.is_holiday());
+            curr_date = curr_date.add_days(1);
+        }while(curr_date.is_holiday());
 
         return curr_date;
     }
@@ -105,23 +105,67 @@ namespace finbox::time{
         auto curr_date = * this;
 
         do{
-            curr_date.add_days(-1);
-        }while(!curr_date.is_holiday());
+            curr_date = curr_date.add_days(-1);
+        }while(curr_date.is_holiday());
         
         return curr_date;
     }
 
     Date Date::end_of_month() const{
-        const auto last = std::chrono::year_month_day_last(
-            date_.year(),
-            std::chrono::month_day_last{date_.month()}
-        );
-
-        return Date(year(), month(), static_cast<int>(static_cast<unsigned>(last.day())));
+        return Date::end_of_month(year(), month());
     }
-
+    
     bool Date::is_end_of_month() const{
         return day() == end_of_month().day();
     }
 
+    Date Date::next_valid_date() const{
+        auto curr_date = *this;
+        do{
+            curr_date = curr_date.add_days(1);
+        }while(!curr_date.ok());
+
+        return curr_date;
+    }
+
+    Date Date::add_days(int days) const{
+        const auto shifted = std::chrono::sys_days{date_} + std::chrono::days{days};
+        const ChronoDate result{shifted};
+        return Date(result);
+    }
+
+    Date Date::add_months(int months) const{
+        const auto result = date_ + std::chrono::months(months);
+        if(result.ok()){
+            return Date(result);
+        }
+        else{
+            return Date::end_of_month(
+                static_cast<int>(result.year()),
+                static_cast<unsigned>(result.month())
+            );
+        }
+    }
+
+    Date Date::add_years(int years) const{
+        const auto result = date_ + std::chrono::years(years);
+
+        if(result.ok()){
+            return Date(result);
+        }
+        else{
+            return Date::end_of_month(
+                static_cast<int>(result.year()),
+                static_cast<unsigned>(result.month())
+            );
+        }
+    }
+    Date Date::end_of_month(int year, int month){
+        const auto last =
+        std::chrono::year{year} /
+        std::chrono::month{static_cast<unsigned>(month)} /
+        std::chrono::last;
+
+        return Date(ChronoDate{last});
+    }
 }
