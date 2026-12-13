@@ -2,6 +2,11 @@
 
 #include <chrono>
 
+
+/*
+* @brief represent Georgian style calendar,
+* Businessdays and holidays are not added yet.
+*/
 namespace finbox::time{
 using Days = std::chrono::days::rep;
 using ChronoDate = std::chrono::year_month_day;
@@ -16,6 +21,12 @@ class Date{
         [[nodiscard]] int day_of_year() const;
         [[nodiscard]] int day_of_week() const;
 
+
+        //Settlement style conventions
+        [[nodiscard]] Date following_day() const;
+        [[nodiscard]] Date modified_following_day() const;
+        [[nodiscard]] Date preceding_day() const;
+        [[nodiscard]] Date modified_preceding_day() const;
         [[nodiscard]] Date end_of_month() const;
         
 
@@ -23,7 +34,7 @@ class Date{
         [[nodiscard]] Date add_months(int months) const;
         [[nodiscard]] Date add_days(int days) const;
 
-        [[nodiscard]] bool is_weekend() const;
+        [[nodiscard]] bool is_holiday() const;
         [[nodiscard]] bool is_end_of_month() const;
         [[nodiscard]] bool ok() const;
         [[nodiscard]] bool operator ==(const Date& other) const = default;

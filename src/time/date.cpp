@@ -66,8 +66,49 @@ namespace finbox::time{
         return static_cast<int> (week_day.iso_encoding());
     }
 
-    bool Date::is_weekend() const{
+    bool Date::is_holiday() const{
         return this->day_of_week() % 7 == 6 || this->day_of_week() % 7 == 0;
+    }
+
+    Date Date::following_day() const{
+        auto curr_date = *this;
+
+        do{
+            curr_date.add_days(1);
+        }while(!curr_date.is_holiday());
+
+        return curr_date;
+    }
+
+    Date Date::modified_following_day() const {
+        Date following = this->following_day();
+        if(following.month()== month()){
+            return following;
+        }
+
+        else{
+            return (this->add_days(+1).preceding_day());
+        }
+    }
+
+    Date Date::modified_preceding_day() const { 
+        Date preceding = this->preceding_day();
+        if(preceding.month() == month()){
+            return preceding;
+        }
+        else{
+            return (this->add_days(-1).following_day());  
+        }
+    }
+
+    Date Date::preceding_day() const{
+        auto curr_date = * this;
+
+        do{
+            curr_date.add_days(-1);
+        }while(!curr_date.is_holiday());
+        
+        return curr_date;
     }
 
     Date Date::end_of_month() const{
