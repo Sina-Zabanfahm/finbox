@@ -52,6 +52,24 @@ namespace finbox::time{
         return date_.ok();
     }
 
+    int Date::day_of_year() const {
+        const auto first_day = std::chrono::sys_days(date_.year() / std::chrono::January / 1);
+        const auto current_day = std::chrono::sys_days{date_};
+        return static_cast<int> ((current_day - first_day).count()) + 1;
+    }
+
+    int Date::day_of_week() const{
+        const std::chrono::weekday week_day{
+            std::chrono::sys_days(date_)
+        };
+
+        return static_cast<int> (week_day.iso_encoding());
+    }
+
+    bool Date::is_weekend() const{
+        return this->day_of_week() % 7 == 6 || this->day_of_week() % 7 == 0;
+    }
+
     Date Date::end_of_month() const{
         const auto last = std::chrono::year_month_day_last(
             date_.year(),
@@ -65,5 +83,4 @@ namespace finbox::time{
         return day() == end_of_month().day();
     }
 
-    
 }
