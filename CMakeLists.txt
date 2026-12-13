@@ -6,7 +6,16 @@ add_library(finance
     src/configs/app_configs.cpp
     src/time/day_counter.cpp
     src/time/date.cpp
+    src/memory/allocation.cpp
 )
+
+if(APPLE)
+    enable_language(OBJCXX)
+    target_sources(finance PRIVATE src/memory/metal_allocation.mm)
+    set_target_properties(finance PROPERTIES OBJCXX_STANDARD 20 OBJCXX_STANDARD_REQUIRED YES)
+    set_source_files_properties(src/memory/metal_allocation.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+    target_link_libraries(finance PRIVATE "-framework Metal" "-framework Foundation")
+endif()
 
 target_compile_options(finance PRIVATE -Werror=unused-result)
 
