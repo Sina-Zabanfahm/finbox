@@ -1,8 +1,8 @@
 #include "time/day_counter.hpp"
+#include "time/date.hpp"
 #include "errors/errors.hpp"
 
 #include <algorithm>
-#include <chrono>
 #include <format>
 
 namespace finbox::time {
@@ -32,9 +32,9 @@ DayCounter::DayCounter(DayCountConvention convention) {
 void DayCounter::verify_date(Date date) {
     require_condition(date.ok(), std::format(
             "Invalid date '{}-{:02}-{:02}'",
-            static_cast<int>(date.year()),
-            static_cast<unsigned>(date.month()),
-            static_cast<unsigned>(date.day())
+            date.year(),
+            date.month(),
+            date.day()
         ));
 }
 
@@ -53,22 +53,26 @@ double DayCounter::year_fraction(Date start, Date end) const {
 }
 
 Days DayCounter::actual_day_count(Date start, Date end) {
-    return (
-        std::chrono::sys_days{end} - std::chrono::sys_days{start}
-    ).count();
+    const auto to_sys_days = [](Date date) {
+        return std::chrono::sys_days{
+            std::chrono::year{date.year()}
+            / std::chrono::month{static_cast<unsigned>(date.month())}
+            / std::chrono::day{static_cast<unsigned>(date.day())}
+        };
+    };
+
+    return (to_sys_days(end) - to_sys_days(start)).count();
 }
 
 Days DayCounter::thirty_e_360_day_count(Date start, Date end) {
-    const int start_day = std::min(
-        static_cast<unsigned>(start.day()), 30u);
-    const int end_day = std::min(
-        static_cast<unsigned>(end.day()), 30u);
+    const int start_day = std::min(start.day(), 30);
+    const int end_day = std::min(end.day(), 30);
 
-    const int start_month = static_cast<unsigned>(start.month());
-    const int end_month = static_cast<unsigned>(end.month());
+    const int start_month = start.month();
+    const int end_month = end.month();
 
-    const int start_year = static_cast<int>(start.year());
-    const int end_year = static_cast<int>(end.year());
+    const int start_year = start.year();
+    const int end_year = end.year();
 
     return Days{360} * (end_year - start_year)
          + Days{30} * (end_month - start_month)

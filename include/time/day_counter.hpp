@@ -1,11 +1,8 @@
 #pragma once
 
-#include <chrono>
+#include "time/date.hpp"
 
 namespace finbox::time {
-
-using Date = std::chrono::year_month_day;
-using Days = std::chrono::days::rep;
 
 enum class DayCountConvention {
     Actual360,

@@ -5,6 +5,7 @@ project(Finance LANGUAGES CXX)
 add_library(finance
     src/configs/app_configs.cpp
     src/time/day_counter.cpp
+    src/time/date.cpp
 )
 
 target_compile_options(finance PRIVATE -Werror=unused-result)
