@@ -38,11 +38,12 @@ public:
     std::unique_ptr<Allocation> clone() const override;
     void write(std::span<const std::byte> source, std::size_t offset = 0) override;
     void read(std::span<std::byte> destination, std::size_t offset = 0) const override;
-
+    
 private:
     void check_range(std::size_t offset, std::size_t count) const;
     std::size_t bytes_;
     void* data_;
+    
 };
 
 // Zero bytes are supported. Contents are initially unspecified.

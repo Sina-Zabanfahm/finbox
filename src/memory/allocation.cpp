@@ -11,7 +11,7 @@ namespace finbox::memory {
 
 CPUAllocation::CPUAllocation(std::size_t bytes)
     : bytes_(bytes),
-      data_(bytes ? ::operator new(bytes) : nullptr) {}
+      data_(bytes ? ::operator new(bytes) : nullptr){}
 
 CPUAllocation::~CPUAllocation() {
     ::operator delete(data_);

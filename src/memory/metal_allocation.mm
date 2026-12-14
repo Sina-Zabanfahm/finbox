@@ -132,7 +132,7 @@ namespace finbox::memory{
 
             std::size_t bytes_;
             id<MTLBuffer> __strong buffer_ =  nil;
-
+        memory::Device device_type;
     };
 
     std::unique_ptr<Allocation> make_metal_allocation(std::size_t bytes) {

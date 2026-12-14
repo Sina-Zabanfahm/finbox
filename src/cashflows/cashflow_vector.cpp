@@ -1,5 +1,6 @@
 
 #include<cashflows/cashflow_vector.hpp>
+#include<tensor/tensor.hpp>
 #include <errors/errors.hpp>
 #include <format>
 
@@ -14,7 +15,7 @@ namespace finbox::cashflows{
                 )
             );
         }
-        payment_days_ = payment_days;
+        payment_days_ = tensor::Tensor(payment_days);
         interest_payments_.assign(payment_days.size(), 0.0);
         scheduled_principal_.assign(payment_days.size(), 0.0);
         outstanding_balance_.assign(payment_days.size(), 0.0);
@@ -26,5 +27,5 @@ namespace finbox::cashflows{
         if(is_defaults_modeled){
             defaults_.assign(defaults_.size(), 0.0);
         }
-    }
+    };
 }
