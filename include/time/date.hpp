@@ -6,6 +6,7 @@
 /*
 * @brief represent Georgian style calendar,
 * Businessdays and holidays are not added yet.
+* This should gets a calendar objects.
 */
 namespace finbox::time{
 using Days = std::chrono::days::rep;

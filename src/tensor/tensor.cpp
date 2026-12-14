@@ -6,7 +6,6 @@
 #include <span>
 #include <tensor/tensor.hpp>
 #include <memory>
-#include <stdexcept>
 #include <type_traits>
 #include <utility>
 namespace finbox::tensor{
