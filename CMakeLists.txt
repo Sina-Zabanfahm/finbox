@@ -7,6 +7,7 @@ add_library(finance
     src/time/day_counter.cpp
     src/time/date.cpp
     src/memory/allocation.cpp
+    src/tensor/tensor.cpp
 )
 
 if(APPLE)
@@ -33,6 +34,7 @@ find_package(GTest CONFIG REQUIRED)
 add_executable(config_tests
     tests/config_test.cpp
     tests/time_test.cpp
+    tests/tensor_test/tensor_tests.cpp
 )
 target_link_libraries(config_tests PRIVATE finance GTest::gtest_main)
 

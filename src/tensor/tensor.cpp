@@ -95,4 +95,8 @@ namespace finbox::tensor{
 
         return value;
     }
+
+    template class Tensor<int>;
+    template class Tensor<double>;
+    template class Tensor<float>;
 }   
