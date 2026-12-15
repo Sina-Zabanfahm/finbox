@@ -13,6 +13,15 @@ namespace finbox::engine {
         validate_parameters();
     }
 
+    const tensor::Tensor<double>& DiscountFactor::result() const {
+        require_condition(has_result_, "Execute before requesting discount factors");
+        return discount_factors_;
+    }
+
+    void DiscountFactor::all_on_same_device() {
+        throw std::logic_error("Tensor device consistency checks are not implemented yet");
+    }
+
     void DiscountFactor::validate_parameters() const {
         require_condition(
             discount_type_ == DiscountType::Continuous ||

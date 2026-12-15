@@ -11,6 +11,7 @@ enum class DiscountType{
 class DiscountFactor : public Operation{
     public:
         explicit DiscountFactor(const rates::YieldTermStructure& curve, DiscountType discount_type = DiscountType::Continuous);
+        const tensor::Tensor<double>& result() const;
         
 
     private:

@@ -3,7 +3,11 @@ cmake_minimum_required(VERSION 3.16)
 project(Finance LANGUAGES CXX)
 
 add_library(finance
+    src/cashflows/cashflow_vector.cpp
     src/configs/app_configs.cpp
+    src/engine/operation.cpp
+    src/engine/curve_operation.cpp
+    src/rates/yield_term_structure.cpp
     src/time/day_counter.cpp
     src/time/date.cpp
     src/memory/allocation.cpp
@@ -35,6 +39,7 @@ add_executable(config_tests
     tests/config_test.cpp
     tests/time_test.cpp
     tests/tensor_test/tensor_tests.cpp
+    tests/term_structure_tests/basic_tests.cpp
 )
 target_link_libraries(config_tests PRIVATE finance GTest::gtest_main)
 
