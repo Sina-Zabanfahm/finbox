@@ -1,8 +1,8 @@
 #pragma once
 
-#include "memory/allocation.hpp"
 #include "rates/yield_term_structure.hpp"
 #include "engine/operation.hpp"
+#include "tensor/tensor.hpp"
 namespace finbox::engine {
 enum class DiscountType{
     Continuous,
@@ -10,13 +10,19 @@ enum class DiscountType{
 };
 class DiscountFactor : public Operation{
     public:
-        explicit DiscountFactor(const rates::YieldTermStructure& rates, DiscountType discount_type = DiscountType::Continuous, int frequency = 0);
+        explicit DiscountFactor(const rates::YieldTermStructure& curve, DiscountType discount_type = DiscountType::Continuous);
         
 
     private:
-        const rates::YieldTermStructure& rates_;
+        void validate_parameters() const;
+        void execute_cpu() override;
+        void execute_metal() override;
+        void all_on_same_device() override;
+
+        const rates::YieldTermStructure& curve_;
         DiscountType discount_type_;
-        int frequency_;
+        bool has_result_ = false;
+        tensor::Tensor<double> discount_factors_;
 
 };
 
