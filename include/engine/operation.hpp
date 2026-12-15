@@ -8,6 +8,9 @@ class Operation{
         virtual void execute_metal();
         virtual void execute_cpu();
         virtual void all_on_same_device();
+    protected:
+    explicit Operation(memory::Device device)
+        : device_(device) {}
     private:
         memory::Device device_;
 };
