@@ -14,6 +14,14 @@ class Tensor{
         std::size_t size() const noexcept;
         bool empty() const noexcept;
 
+        memory::Device get_device() const noexcept {
+            return device_ ? device_->device() : memory::Device::CPU;
+        }
+
+        void* native_handle() const noexcept {
+            return device_ ? device_->native_handle() : nullptr;
+        }
+
         void assign(std::size_t, T default_value = T{});
         void to_device(memory::Device device);
         void to_host();

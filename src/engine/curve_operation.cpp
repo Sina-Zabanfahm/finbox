@@ -44,11 +44,20 @@ namespace finbox::engine {
         require_condition(curve_.dates_.size() == count,
             "Dates and rates must have equal sizes");
         std::vector<double> values(count);
+        require_condition(curve_.reference_date_.ok(), "Invalid reference date");
+        const auto reference_days = std::chrono::sys_days{
+            std::chrono::year{curve_.reference_date_.year()} /
+            std::chrono::month{static_cast<unsigned>(curve_.reference_date_.month())} /
+            std::chrono::day{static_cast<unsigned>(curve_.reference_date_.day())}
+        }.time_since_epoch().count();
         for(std::size_t index = 0; index < count; ++index){
             const time::Date payment_date{curve_.dates_[index]};
 
-            const double t = curve_.day_counter_.year_fraction(
-                curve_.reference_date_, payment_date);
+            require_condition(payment_date.ok(), "Invalid payment date");
+            // Each payment is measured from the reference date, not the prior payment.
+            const tensor::Tensor<int> period(std::vector<int>{
+                static_cast<int>(reference_days), curve_.dates_[index]});
+            const double t = time::year_fraction(period, curve_.convention_)[0];
 
             const double rate = curve_.rates_[index];
 

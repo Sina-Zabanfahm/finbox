@@ -9,11 +9,11 @@ namespace finbox::rates{
 
     YieldTermStructure::YieldTermStructure(
         time::Date reference_date,
-        time::DayCounter day_counter,
+        time::DayCountConvention convention,
         std::vector<int> dates,
         std::vector<double> rates,
         memory::Device device
-    ): reference_date_(reference_date), day_counter_(day_counter),device_(device){
+    ): reference_date_(reference_date), convention_(convention),device_(device){
         dates_ = tensor::Tensor<int>(dates);
         rates_ = tensor::Tensor<double>(rates);
         dates_.to_device(device);

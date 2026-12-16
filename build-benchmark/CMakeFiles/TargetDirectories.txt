@@ -1,0 +1,5 @@
+/Users/sinazabanfahm/Finance/build-benchmark/CMakeFiles/finance.dir
+/Users/sinazabanfahm/Finance/build-benchmark/CMakeFiles/config_tests.dir
+/Users/sinazabanfahm/Finance/build-benchmark/CMakeFiles/test.dir
+/Users/sinazabanfahm/Finance/build-benchmark/CMakeFiles/edit_cache.dir
+/Users/sinazabanfahm/Finance/build-benchmark/CMakeFiles/rebuild_cache.dir

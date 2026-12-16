@@ -1,0 +1,354 @@
+Start testing: Dec 15 22:53 EST
+----------------------------------------------------------
+1/13 Testing: AppConfigTest.LoadConfig
+1/13 Test: AppConfigTest.LoadConfig
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=AppConfigTest.LoadConfig" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"AppConfigTest.LoadConfig" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = AppConfigTest.LoadConfig
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AppConfigTest
+[ RUN      ] AppConfigTest.LoadConfig
+[       OK ] AppConfigTest.LoadConfig (0 ms)
+[----------] 1 test from AppConfigTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"AppConfigTest.LoadConfig" end time: Dec 15 22:53 EST
+"AppConfigTest.LoadConfig" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/13 Testing: YearFractionTensorTest.CalendarConventions
+2/13 Test: YearFractionTensorTest.CalendarConventions
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=YearFractionTensorTest.CalendarConventions" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"YearFractionTensorTest.CalendarConventions" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = YearFractionTensorTest.CalendarConventions
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from YearFractionTensorTest
+[ RUN      ] YearFractionTensorTest.CalendarConventions
+[       OK ] YearFractionTensorTest.CalendarConventions (0 ms)
+[----------] 1 test from YearFractionTensorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"YearFractionTensorTest.CalendarConventions" end time: Dec 15 22:53 EST
+"YearFractionTensorTest.CalendarConventions" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/13 Testing: YearFractionTensorTest.ThirtyE360MonthEnds
+3/13 Test: YearFractionTensorTest.ThirtyE360MonthEnds
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=YearFractionTensorTest.ThirtyE360MonthEnds" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"YearFractionTensorTest.ThirtyE360MonthEnds" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = YearFractionTensorTest.ThirtyE360MonthEnds
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from YearFractionTensorTest
+[ RUN      ] YearFractionTensorTest.ThirtyE360MonthEnds
+[       OK ] YearFractionTensorTest.ThirtyE360MonthEnds (0 ms)
+[----------] 1 test from YearFractionTensorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"YearFractionTensorTest.ThirtyE360MonthEnds" end time: Dec 15 22:53 EST
+"YearFractionTensorTest.ThirtyE360MonthEnds" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/13 Testing: YearFractionTensorTest.CpuRejectsInvalidInput
+4/13 Test: YearFractionTensorTest.CpuRejectsInvalidInput
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=YearFractionTensorTest.CpuRejectsInvalidInput" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"YearFractionTensorTest.CpuRejectsInvalidInput" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = YearFractionTensorTest.CpuRejectsInvalidInput
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from YearFractionTensorTest
+[ RUN      ] YearFractionTensorTest.CpuRejectsInvalidInput
+[       OK ] YearFractionTensorTest.CpuRejectsInvalidInput (0 ms)
+[----------] 1 test from YearFractionTensorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"YearFractionTensorTest.CpuRejectsInvalidInput" end time: Dec 15 22:53 EST
+"YearFractionTensorTest.CpuRejectsInvalidInput" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/13 Testing: YearFractionTensorTest.CpuConventions
+5/13 Test: YearFractionTensorTest.CpuConventions
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=YearFractionTensorTest.CpuConventions" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"YearFractionTensorTest.CpuConventions" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = YearFractionTensorTest.CpuConventions
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from YearFractionTensorTest
+[ RUN      ] YearFractionTensorTest.CpuConventions
+[       OK ] YearFractionTensorTest.CpuConventions (0 ms)
+[----------] 1 test from YearFractionTensorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"YearFractionTensorTest.CpuConventions" end time: Dec 15 22:53 EST
+"YearFractionTensorTest.CpuConventions" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/13 Testing: YearFractionTensorTest.MetalConventionsAndDispatch
+6/13 Test: YearFractionTensorTest.MetalConventionsAndDispatch
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=YearFractionTensorTest.MetalConventionsAndDispatch" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"YearFractionTensorTest.MetalConventionsAndDispatch" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = YearFractionTensorTest.MetalConventionsAndDispatch
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from YearFractionTensorTest
+[ RUN      ] YearFractionTensorTest.MetalConventionsAndDispatch
+[       OK ] YearFractionTensorTest.MetalConventionsAndDispatch (50 ms)
+[----------] 1 test from YearFractionTensorTest (50 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (50 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"YearFractionTensorTest.MetalConventionsAndDispatch" end time: Dec 15 22:53 EST
+"YearFractionTensorTest.MetalConventionsAndDispatch" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/13 Testing: YearFractionTensorTest.MetalRejectsInvalidInput
+7/13 Test: YearFractionTensorTest.MetalRejectsInvalidInput
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=YearFractionTensorTest.MetalRejectsInvalidInput" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"YearFractionTensorTest.MetalRejectsInvalidInput" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = YearFractionTensorTest.MetalRejectsInvalidInput
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from YearFractionTensorTest
+[ RUN      ] YearFractionTensorTest.MetalRejectsInvalidInput
+[       OK ] YearFractionTensorTest.MetalRejectsInvalidInput (31 ms)
+[----------] 1 test from YearFractionTensorTest (31 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (31 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"YearFractionTensorTest.MetalRejectsInvalidInput" end time: Dec 15 22:53 EST
+"YearFractionTensorTest.MetalRejectsInvalidInput" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/13 Testing: TensorTest.Constructor
+8/13 Test: TensorTest.Constructor
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=TensorTest.Constructor" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"TensorTest.Constructor" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = TensorTest.Constructor
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TensorTest
+[ RUN      ] TensorTest.Constructor
+[       OK ] TensorTest.Constructor (0 ms)
+[----------] 1 test from TensorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"TensorTest.Constructor" end time: Dec 15 22:53 EST
+"TensorTest.Constructor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/13 Testing: TensorTest.ToDevice
+9/13 Test: TensorTest.ToDevice
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=TensorTest.ToDevice" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"TensorTest.ToDevice" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = TensorTest.ToDevice
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TensorTest
+[ RUN      ] TensorTest.ToDevice
+[       OK ] TensorTest.ToDevice (26 ms)
+[----------] 1 test from TensorTest (26 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (26 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"TensorTest.ToDevice" end time: Dec 15 22:53 EST
+"TensorTest.ToDevice" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/13 Testing: YieldTermStructureTest.StoresCurveDataOnCpu
+10/13 Test: YieldTermStructureTest.StoresCurveDataOnCpu
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=YieldTermStructureTest.StoresCurveDataOnCpu" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"YieldTermStructureTest.StoresCurveDataOnCpu" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = YieldTermStructureTest.StoresCurveDataOnCpu
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from YieldTermStructureTest
+[ RUN      ] YieldTermStructureTest.StoresCurveDataOnCpu
+[       OK ] YieldTermStructureTest.StoresCurveDataOnCpu (0 ms)
+[----------] 1 test from YieldTermStructureTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"YieldTermStructureTest.StoresCurveDataOnCpu" end time: Dec 15 22:53 EST
+"YieldTermStructureTest.StoresCurveDataOnCpu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/13 Testing: YieldTermStructureTest.CalculatesContinuousDiscountFactors
+11/13 Test: YieldTermStructureTest.CalculatesContinuousDiscountFactors
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=YieldTermStructureTest.CalculatesContinuousDiscountFactors" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"YieldTermStructureTest.CalculatesContinuousDiscountFactors" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = YieldTermStructureTest.CalculatesContinuousDiscountFactors
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from YieldTermStructureTest
+[ RUN      ] YieldTermStructureTest.CalculatesContinuousDiscountFactors
+[       OK ] YieldTermStructureTest.CalculatesContinuousDiscountFactors (0 ms)
+[----------] 1 test from YieldTermStructureTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"YieldTermStructureTest.CalculatesContinuousDiscountFactors" end time: Dec 15 22:53 EST
+"YieldTermStructureTest.CalculatesContinuousDiscountFactors" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/13 Testing: YieldTermStructureTest.SimpleDiscountsUseReferenceDateForEveryPayment
+12/13 Test: YieldTermStructureTest.SimpleDiscountsUseReferenceDateForEveryPayment
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=YieldTermStructureTest.SimpleDiscountsUseReferenceDateForEveryPayment" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"YieldTermStructureTest.SimpleDiscountsUseReferenceDateForEveryPayment" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = YieldTermStructureTest.SimpleDiscountsUseReferenceDateForEveryPayment
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from YieldTermStructureTest
+[ RUN      ] YieldTermStructureTest.SimpleDiscountsUseReferenceDateForEveryPayment
+[       OK ] YieldTermStructureTest.SimpleDiscountsUseReferenceDateForEveryPayment (0 ms)
+[----------] 1 test from YieldTermStructureTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"YieldTermStructureTest.SimpleDiscountsUseReferenceDateForEveryPayment" end time: Dec 15 22:53 EST
+"YieldTermStructureTest.SimpleDiscountsUseReferenceDateForEveryPayment" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/13 Testing: YieldTermStructureTest.NonEpochReferenceAndPastPayment
+13/13 Test: YieldTermStructureTest.NonEpochReferenceAndPastPayment
+Command: "/Users/sinazabanfahm/Finance/build-benchmark/config_tests" "--gtest_filter=YieldTermStructureTest.NonEpochReferenceAndPastPayment" "--gtest_also_run_disabled_tests"
+Directory: /Users/sinazabanfahm/Finance
+"YieldTermStructureTest.NonEpochReferenceAndPastPayment" start time: Dec 15 22:53 EST
+Output:
+----------------------------------------------------------
+Running main() from /private/tmp/googletest-20260810-2279-a5yc4x/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = YieldTermStructureTest.NonEpochReferenceAndPastPayment
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from YieldTermStructureTest
+[ RUN      ] YieldTermStructureTest.NonEpochReferenceAndPastPayment
+[       OK ] YieldTermStructureTest.NonEpochReferenceAndPastPayment (0 ms)
+[----------] 1 test from YieldTermStructureTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"YieldTermStructureTest.NonEpochReferenceAndPastPayment" end time: Dec 15 22:53 EST
+"YieldTermStructureTest.NonEpochReferenceAndPastPayment" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 15 22:53 EST

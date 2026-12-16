@@ -8,7 +8,6 @@ add_library(finance
     src/engine/operation.cpp
     src/engine/curve_operation.cpp
     src/rates/yield_term_structure.cpp
-    src/time/day_counter.cpp
     src/time/date.cpp
     src/memory/allocation.cpp
     src/tensor/tensor.cpp
@@ -16,9 +15,16 @@ add_library(finance
 
 if(APPLE)
     enable_language(OBJCXX)
-    target_sources(finance PRIVATE src/memory/metal_allocation.mm)
+    target_sources(finance PRIVATE
+        src/memory/metal_allocation.mm
+        include/time/year_fraction_metal.mm
+    )
     set_target_properties(finance PROPERTIES OBJCXX_STANDARD 20 OBJCXX_STANDARD_REQUIRED YES)
-    set_source_files_properties(src/memory/metal_allocation.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+    set_source_files_properties(
+        src/memory/metal_allocation.mm
+        include/time/year_fraction_metal.mm
+        PROPERTIES COMPILE_OPTIONS "-fobjc-arc"
+    )
     target_link_libraries(finance PRIVATE "-framework Metal" "-framework Foundation")
 endif()
 

@@ -1,0 +1,16 @@
+YearFractionBenchmark.MillionDatesCpuVersusMetal 2 0.0312427
+AppConfigTest.LoadConfig 2 0.00164492
+YearFractionTensorTest.CalendarConventions 2 0.00148467
+YearFractionTensorTest.ThirtyE360MonthEnds 2 0.00131737
+YearFractionTensorTest.CpuRejectsInvalidInput 2 0.00138183
+YearFractionTensorTest.CpuConventions 2 0.0012699
+YearFractionTensorTest.MetalConventionsAndDispatch 2 0.0272782
+YearFractionTensorTest.MetalRejectsInvalidInput 2 0.0179413
+TensorTest.Constructor 2 0.0018264
+TensorTest.ToDevice 2 0.0149034
+YieldTermStructureTest.StoresCurveDataOnCpu 2 0.00170694
+YieldTermStructureTest.CalculatesContinuousDiscountFactors 2 0.00154875
+YieldTermStructureTest.SimpleDiscountsUseReferenceDateForEveryPayment 2 0.00150471
+YieldTermStructureTest.NonEpochReferenceAndPastPayment 2 0.00148771
+YearFractionBenchmark.HundredMillionDatesCpuVersusMetal 1 1.58278
+---

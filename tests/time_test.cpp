@@ -3,64 +3,85 @@
 #include <array>
 #include <gtest/gtest.h>
 
-using namespace std::chrono;
-using finbox::time::DayCounter;
 using finbox::time::DayCountConvention;
 
-constexpr std::array day_count_conventions{
-        DayCountConvention::Actual360,
-        DayCountConvention::Actual365Fixed,
-        DayCountConvention::ThirtyE360,
-    };
-const finbox::time::Date start{2026, 1, 1};
-const finbox::time::Date end{2026, 3, 1};
-
-TEST(DayCounterTest, Constructor){
-    
-    for(const auto conv: day_count_conventions)
-        ASSERT_NO_THROW(
-            DayCounter counter(conv);
-        );
+namespace {
+int serial_day(int y, unsigned m, unsigned d) {
+    return static_cast<int>(std::chrono::sys_days{
+        std::chrono::year{y} / std::chrono::month{m} / std::chrono::day{d}
+    }.time_since_epoch().count());
+}
 }
 
-TEST(DayCounterTest, Functions){
-    for(const auto conv: day_count_conventions){
-        DayCounter counter{conv};
-        ASSERT_NO_THROW({
-            static_cast<void>(counter.day_count(start, end));
-            static_cast<void>(counter.year_fraction(start, end));
-        });
+TEST(YearFractionTensorTest, CalendarConventions) {
+    const finbox::tensor::Tensor<int> dates(std::vector<int>{
+        serial_day(2026, 1, 1), serial_day(2026, 3, 1)});
+    for (auto convention : {DayCountConvention::Actual360,
+                           DayCountConvention::Actual365Fixed,
+                           DayCountConvention::ThirtyE360}) {
+        auto result = finbox::time::year_fraction(dates, convention);
+        ASSERT_EQ(result.size(), 1);
+        const double expected = convention == DayCountConvention::Actual360 ? 59.0 / 360.0
+            : convention == DayCountConvention::Actual365Fixed ? 59.0 / 365.0 : 60.0 / 360.0;
+        EXPECT_DOUBLE_EQ(result[0], expected);
     }
 }
 
-TEST(DayCounterTest, Actual360){
-    DayCounter counter{DayCountConvention::Actual360};
-    auto days = counter.day_count(start, end);
-    auto years = counter.year_fraction(start, end);
-    
-    EXPECT_EQ(days, 59);
-    EXPECT_DOUBLE_EQ(years, (59.0/360.0));
+TEST(YearFractionTensorTest, ThirtyE360MonthEnds) {
+    const finbox::tensor::Tensor<int> dates(std::vector<int>{
+        serial_day(2024, 1, 31), serial_day(2024, 2, 29), serial_day(2024, 3, 31)});
+    auto result = finbox::time::year_fraction(dates, DayCountConvention::ThirtyE360);
+    ASSERT_EQ(result.size(), 2);
+    EXPECT_DOUBLE_EQ(result[0], 29.0 / 360.0);
+    EXPECT_DOUBLE_EQ(result[1], 31.0 / 360.0);
 }
 
-TEST(DayCounterTest, Actual365Fixed){
-    DayCounter counter{DayCountConvention::Actual365Fixed};
-    auto days = counter.day_count(start, end);
-    auto years = counter.year_fraction(start, end);
-   
-    EXPECT_EQ(days, 59);
-    EXPECT_DOUBLE_EQ(years, 59/365.0);
+TEST(YearFractionTensorTest, CpuRejectsInvalidInput) {
+    for (auto values : {std::vector<int>{}, std::vector<int>{0}, std::vector<int>{10, 0}}) {
+        const finbox::tensor::Tensor<int> dates(values);
+        EXPECT_ANY_THROW(finbox::time::year_fraction(dates, DayCountConvention::Actual360));
+    }
 }
 
-
-TEST(DayCounterTest, ThirtyE360){
-    DayCounter counter{DayCountConvention::ThirtyE360};
-    auto days = counter.day_count(start, end);
-    auto years = counter.year_fraction(start, end);
-
-        EXPECT_EQ(days, 60);
-        EXPECT_DOUBLE_EQ(years, 60.0/360);
+TEST(YearFractionTensorTest, CpuConventions) {
+    finbox::tensor::Tensor<int> dates(std::vector<int>{0, 30, 365});
+    for (auto convention : {DayCountConvention::Actual360, DayCountConvention::Actual365Fixed}) {
+        auto result = finbox::time::year_fraction(dates, convention);
+        const double basis = convention == DayCountConvention::Actual360 ? 360.0 : 365.0;
+        ASSERT_EQ(result.size(), 2);
+        EXPECT_DOUBLE_EQ(result[0], 30.0 / basis);
+        EXPECT_DOUBLE_EQ(result[1], 335.0 / basis);
+    }
 }
 
+#ifdef __APPLE__
+TEST(YearFractionTensorTest, MetalConventionsAndDispatch) {
+    finbox::tensor::Tensor<int> dates(std::vector<int>{0, 30, 365});
+    dates.to_device(finbox::memory::Device::Metal);
+    for (auto convention : {DayCountConvention::Actual360, DayCountConvention::Actual365Fixed}) {
+        auto result = finbox::time::year_fraction_metal_float(dates, convention);
+        EXPECT_EQ(result.get_device(), finbox::memory::Device::Metal);
+        result.to_host();
+        const float basis = convention == DayCountConvention::Actual360 ? 360.0f : 365.0f;
+        ASSERT_EQ(result.size(), 2);
+        EXPECT_NEAR(result[0], 30.0f / basis, 1e-6f);
+        EXPECT_NEAR(result[1], 335.0f / basis, 1e-6f);
+        auto dispatched = finbox::time::year_fraction(dates, convention);
+        EXPECT_EQ(dispatched.get_device(), finbox::memory::Device::CPU);
+        EXPECT_DOUBLE_EQ(dispatched[0], static_cast<double>(result[0]));
+        EXPECT_DOUBLE_EQ(dispatched[1], static_cast<double>(result[1]));
+    }
+    EXPECT_THROW(finbox::time::year_fraction_metal_float(dates, DayCountConvention::ThirtyE360), std::invalid_argument);
+    EXPECT_THROW(finbox::time::year_fraction_metal_float(dates, DayCountConvention::Actual360, "missing-kernel.metal"), std::runtime_error);
+}
 
-
-
+TEST(YearFractionTensorTest, MetalRejectsInvalidInput) {
+    finbox::tensor::Tensor<int> dates(std::vector<int>{10, 0});
+    EXPECT_ANY_THROW(finbox::time::year_fraction_metal_float(dates, DayCountConvention::Actual360));
+    dates.to_device(finbox::memory::Device::Metal);
+    EXPECT_ANY_THROW(finbox::time::year_fraction_metal_float(dates, DayCountConvention::Actual360));
+    finbox::tensor::Tensor<int> singleton(std::vector<int>{0});
+    singleton.to_device(finbox::memory::Device::Metal);
+    EXPECT_ANY_THROW(finbox::time::year_fraction_metal_float(singleton, DayCountConvention::Actual360));
+}
+#endif

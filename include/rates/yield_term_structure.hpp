@@ -13,7 +13,7 @@ namespace finbox::rates {
 class YieldTermStructure{
     public:
         YieldTermStructure(time::Date reference_date,
-                          time::DayCounter day_counter,
+                          time::DayCountConvention convention,
                           std::vector<int> dates,
                           std::vector<double> rates,
                           memory::Device = memory::Device::CPU
@@ -24,7 +24,7 @@ class YieldTermStructure{
         virtual ~YieldTermStructure() = default;
     public:
         time::Date reference_date_;
-        time::DayCounter day_counter_;
+        time::DayCountConvention convention_;
         tensor::Tensor<int> dates_;
         tensor::Tensor<double> rates_;
     private:

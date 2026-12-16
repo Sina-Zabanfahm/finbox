@@ -1,7 +1,8 @@
 {
     "files.associations": {
         "*.mm": "objective-cpp",
-        "*.m": "objective-c"
+        "*.m": "objective-c",
+        "*.metal": "metal"
     },
     "clangd.path": "/usr/bin/clangd",
     "clangd.arguments": [
