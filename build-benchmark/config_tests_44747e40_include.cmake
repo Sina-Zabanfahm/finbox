@@ -1,5 +1,0 @@
-if(EXISTS "/Users/sinazabanfahm/Finance/build-benchmark/config_tests_44747e40_tests.cmake")
-  include("/Users/sinazabanfahm/Finance/build-benchmark/config_tests_44747e40_tests.cmake")
-else()
-  add_test(config_tests_NOT_BUILT config_tests_NOT_BUILT)
-endif()
