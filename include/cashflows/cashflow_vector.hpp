@@ -20,5 +20,6 @@ namespace finbox::cashflows {
             tensor::Tensor<double> prepayments_;
             tensor::Tensor<double> defaults_;
             tensor::Tensor<double> outstanding_balance_;
+            tensor::Tensor<double> recovery_;
     };
 }

@@ -25,7 +25,8 @@ namespace finbox::cashflows{
         }
 
         if(is_defaults_modeled){
-            defaults_.assign(defaults_.size(), 0.0);
+            defaults_.assign(payment_days.size(), 0.0);
+            recovery_.assign(payment_days.size(), 0.0);
         }
     };
 }
