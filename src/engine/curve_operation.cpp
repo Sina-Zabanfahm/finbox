@@ -4,12 +4,15 @@
 #include "memory/allocation.hpp"
 #include "rates/yield_term_structure.hpp"
 #include <cmath>
+#include <optional>
 #include <stdexcept>
 #include <utility>
 #include <vector>
 namespace finbox::engine {
-    DiscountFactor::DiscountFactor(const rates::YieldTermStructure& curve, DiscountType dt): Operation(curve.get_device()),
-    curve_(curve), discount_type_(dt){
+    DiscountFactor::DiscountFactor(const rates::YieldTermStructure& curve, 
+        DiscountType dt,
+    std::optional<int> frequency): Operation(curve.get_device()),
+    curve_(curve), frequency_(frequency), discount_type_(dt){
         validate_parameters();
     }
 
@@ -24,8 +27,8 @@ namespace finbox::engine {
 
     void DiscountFactor::validate_parameters() const {
         require_condition(
-            discount_type_ == DiscountType::Continuous ||
-                discount_type_ == DiscountType::Simple,
+            (discount_type_ == DiscountType::Compounding && !frequency_ &&  0 < *frequency_
+            && frequency_ <= 1) || (discount_type_ != DiscountType::Compounding),
             "Parameters are incorrect"
         );
     }
@@ -70,9 +73,13 @@ namespace finbox::engine {
                 case DiscountType::Continuous:
                     values[index] = std::exp(-rate * t);
                     break;
+
                 case DiscountType::Simple:
                     values[index] = 1.0/ (1.0 + rate*t);
                     break;
+
+                case finbox::engine::DiscountType::Compounding:
+                    values[index] = 1.0/ pow(1.0 + rate / *frequency_, *frequency_ * t);
             }
 
         }

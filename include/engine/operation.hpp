@@ -1,7 +1,5 @@
 #pragma once
-#include "tensor/tensor.hpp"
 #include <memory/allocation.hpp>
-#include <memory>
 namespace finbox::engine {
 class Operation{
     public:
