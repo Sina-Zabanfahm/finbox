@@ -15,7 +15,7 @@ class YieldTermStructure{
         YieldTermStructure(time::Date reference_date,
                           time::DayCountConvention convention,
                           std::vector<int> dates,
-                          std::vector<double> rates,
+                          std::vector<float> rates,
                           memory::Device = memory::Device::CPU
                         );
         memory::Device get_device() const;
@@ -26,7 +26,7 @@ class YieldTermStructure{
         time::Date reference_date_;
         time::DayCountConvention convention_;
         tensor::Tensor<int> dates_;
-        tensor::Tensor<double> rates_;
+        tensor::Tensor<float> rates_;
     private:
         memory::Device device_ = memory::Device::CPU;
 

@@ -5,6 +5,7 @@
 #include "tensor/tensor.hpp"
 #include "time/date.hpp"
 #include <algorithm>
+#include <optional>
 #include <stdexcept>
 #include <utility>
 #include <vector>
@@ -23,33 +24,33 @@ enum class DayCountConvention {
     ){
         require_condition(dates.get_device() == memory::Device::CPU,
             "Dates must be on CPU");
-        require_condition(dates.size() >= 2,
-            "At least two dates are required");
+        require_condition(!dates.empty(), "At least one date is required");
 
-        std::vector<double> fractions(dates.size() - 1);
-        for(std::size_t i = 1; i < dates.size(); ++i){
-            require_condition(dates[i] >= dates[i - 1], "Dates must be ordered");
-
-            switch(convention){
-                case DayCountConvention::Actual360:
-                    fractions[i - 1] =
-                        (static_cast<double>(dates[i]) - dates[i - 1]) / 360.0;
-                    break;
-                case DayCountConvention::Actual365Fixed:
-                    fractions[i - 1] =
-                        (static_cast<double>(dates[i]) - dates[i - 1]) / 365.0;
-                    break;
-                case DayCountConvention::ThirtyE360:
-                    fractions[i - 1] = (
-                        360.0 * (Date{dates[i]}.year() - Date{dates[i - 1]}.year()) +
-                        30.0 * (Date{dates[i]}.month() - Date{dates[i - 1]}.month()) +
-                        std::min(Date{dates[i]}.day(), 30) -
-                        std::min(Date{dates[i - 1]}.day(), 30)
-                    ) / 360.0;
-                    break;
-                default:
-                    throw std::invalid_argument("Unsupported day-count convention");
+        const int reference = dates[0];
+        std::vector<double> fractions(dates.size());
+        switch (convention) {
+            case DayCountConvention::Actual360:
+            case DayCountConvention::Actual365Fixed: {
+                const double basis = convention == DayCountConvention::Actual360 ? 360.0 : 365.0;
+                for (std::size_t i = 1; i < dates.size(); ++i) {
+                    fractions[i] = (static_cast<double>(dates[i]) - reference) / basis;
+                }
+                break;
             }
+            case DayCountConvention::ThirtyE360: {
+                const Date start{reference};
+                for (std::size_t i = 1; i < dates.size(); ++i) {
+                    const Date end{dates[i]};
+                    fractions[i] = (
+                        360.0 * (end.year() - start.year()) +
+                        30.0 * (end.month() - start.month()) +
+                        std::min(end.day(), 30) - std::min(start.day(), 30)
+                    ) / 360.0;
+                }
+                break;
+            }
+            default:
+                throw std::invalid_argument("Unsupported day-count convention");
         }
 
         return tensor::Tensor<double>(std::move(fractions));
@@ -60,7 +61,8 @@ enum class DayCountConvention {
     tensor::Tensor<float> year_fraction_metal_float(
         const tensor::Tensor<int>& dates,
         DayCountConvention convention,
-        const char* kernel_path = "include/time/year_fraction.metal"
+        const char* kernel_path = "include/time/year_fraction.metal",
+        std::optional<int> reference_day = std::nullopt
     );
 #else
     inline tensor::Tensor<float> year_fraction_metal_float(

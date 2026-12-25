@@ -11,11 +11,11 @@ namespace finbox::rates{
         time::Date reference_date,
         time::DayCountConvention convention,
         std::vector<int> dates,
-        std::vector<double> rates,
+        std::vector<float> rates,
         memory::Device device
     ): reference_date_(reference_date), convention_(convention),device_(device){
         dates_ = tensor::Tensor<int>(dates);
-        rates_ = tensor::Tensor<double>(rates);
+        rates_ = tensor::Tensor<float>(rates);
         dates_.to_device(device);
         rates_.to_device(device);
     }

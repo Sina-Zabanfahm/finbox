@@ -11,22 +11,19 @@ namespace finbox::time {
 tensor::Tensor<float> year_fraction_metal_float(
     const tensor::Tensor<int>& dates,
     DayCountConvention convention,
-    const char* kernel_path
+    const char* kernel_path,
+    std::optional<int> reference_day
 ) {
     require_condition(
         dates.get_device() == memory::Device::Metal,
         "Dates must already be on Metal"
     );
-    require_condition(dates.size() >= 2, "At least two dates are required");
+    require_condition(dates.size() >= 1, "At least one date is required");
     require_condition(kernel_path != nullptr, "Kernel path is required");
     require_condition(
-        dates.size() - 1 <= std::numeric_limits<uint32_t>::max(),
+        dates.size() <= std::numeric_limits<uint32_t>::max(),
         "Too many periods"
     );
-
-    for (std::size_t i = 1; i < dates.size(); ++i) {
-        require_condition(dates[i] >= dates[i - 1], "Dates must be ordered");
-    }
 
     float basis;
 
@@ -39,9 +36,12 @@ tensor::Tensor<float> year_fraction_metal_float(
             basis = 365.0f;
             break;
 
+        case DayCountConvention::ThirtyE360:
+            basis = 360.0f;
+            break;
         default:
             throw std::invalid_argument(
-                "This sample supports Actual/360 and Actual/365 Fixed"
+                "Unsupported day-count convention"
             );
     }
 
@@ -94,7 +94,7 @@ tensor::Tensor<float> year_fraction_metal_float(
         }
 
         const uint32_t count =
-            static_cast<uint32_t>(dates.size() - 1);
+            static_cast<uint32_t>(dates.size());
 
         // Use your existing allocation mechanism for the output.
         tensor::Tensor<float> output(count);
@@ -126,6 +126,13 @@ tensor::Tensor<float> year_fraction_metal_float(
         [encoder setBuffer:result offset:0 atIndex:1];
         [encoder setBytes:&count length:sizeof(count) atIndex:2];
         [encoder setBytes:&basis length:sizeof(basis) atIndex:3];
+
+        const int reference = reference_day.value_or(0);
+        const uint32_t use_reference = reference_day.has_value();
+        const uint32_t thirty_e = convention == DayCountConvention::ThirtyE360;
+        [encoder setBytes:&reference length:sizeof(reference) atIndex:4];
+        [encoder setBytes:&use_reference length:sizeof(use_reference) atIndex:5];
+        [encoder setBytes:&thirty_e length:sizeof(thirty_e) atIndex:6];
 
         // Launch one GPU thread per period.
         [encoder dispatchThreads:MTLSizeMake(count, 1, 1)

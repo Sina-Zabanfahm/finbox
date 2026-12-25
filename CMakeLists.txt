@@ -15,12 +15,18 @@ add_library(finance
 
 if(APPLE)
     enable_language(OBJCXX)
+    target_compile_definitions(finance PRIVATE
+        FINANCE_YEAR_KERNEL_PATH="${CMAKE_CURRENT_SOURCE_DIR}/include/time/year_fraction.metal"
+        FINANCE_DISCOUNT_KERNEL_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/rates/discount_factors.metal"
+    )
     target_sources(finance PRIVATE
         src/memory/metal_allocation.mm
         include/time/year_fraction_metal.mm
+        src/rates/discount_factors_metal.mm
     )
     set_target_properties(finance PROPERTIES OBJCXX_STANDARD 20 OBJCXX_STANDARD_REQUIRED YES)
     set_source_files_properties(
+        src/rates/discount_factors_metal.mm
         src/memory/metal_allocation.mm
         include/time/year_fraction_metal.mm
         PROPERTIES COMPILE_OPTIONS "-fobjc-arc"
